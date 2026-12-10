@@ -39,6 +39,9 @@
 (normal_dist name: (identifier) @function)
 (discrete_dist name: (identifier) @function)
 (uniform_dist name: (identifier) @function)
+(gamma_dist name: (identifier) @function)
+(exponential_dist name: (identifier) @function)
+(pert_dist name: (identifier) @function)
 
 (function name: (identifier) @function)
 (function_call function: (reference (identifier) @function.builtin .))
@@ -118,8 +121,8 @@
 [
  "enum" "global" "config" "statistic"
  "node" "edge"
- "distribution" "discrete" "normal" "uniform"
- "p" "v" "mean" "std" "min" "max" "low" "high"
+ "distribution" "discrete" "normal" "uniform" "gamma" "exponential" "pert"
+ "p" "v" "mean" "std" "min" "max" "low" "high" "shape" "scale" "mode"
  "contagion"
  "susceptibility" "infectivity" "transmissibility" "enabled"
  "transition" "transmission" "dwell"

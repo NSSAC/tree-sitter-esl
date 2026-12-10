@@ -100,7 +100,10 @@ module.exports = grammar({
         _distribution: $ => choice(
             $.discrete_dist,
             $.normal_dist,
-            $.uniform_dist
+            $.uniform_dist,
+            $.gamma_dist,
+            $.exponential_dist,
+            $.pert_dist
         ),
 
         discrete_dist: $ => seq(
@@ -132,6 +135,34 @@ module.exports = grammar({
             field('name', $.identifier),
             'low', '=', field('low', $._expression), ',',
             'high', '=', field('high', $._expression),
+            $._terminator,
+            'end'
+        ),
+
+        gamma_dist: $ => seq(
+            'gamma',
+            field('name', $.identifier),
+            'shape', '=', field('shape', $._expression), ',',
+            'scale', '=', field('scale', $._expression),
+            $._terminator,
+            'end'
+        ),
+
+        exponential_dist: $ => seq(
+            'exponential',
+            field('name', $.identifier),
+            'mean', '=', field('mean', $._expression),
+            $._terminator,
+            'end'
+        ),
+
+        pert_dist: $ => seq(
+            'pert',
+            field('name', $.identifier),
+            'min', '=', field('min', $._expression), ',',
+            'mode', '=', field('mode', $._expression), ',',
+            'max', '=', field('max', $._expression),
+            optional(seq(',', 'gamma', '=', field('gamma', $._expression))),
             $._terminator,
             'end'
         ),

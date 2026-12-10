@@ -120,3 +120,118 @@ end
     )
 )
 
+
+============
+Gamma Dist 1
+============
+
+config gamma: float = 4.0
+
+distribution
+    gamma gamma1
+        shape = 2.0, scale = var1
+    end
+
+    gamma gamma
+        shape = min(1, gamma), scale = 1
+    end
+end
+
+---
+
+(source_file
+    (global
+        name: (identifier)
+        type: (reference (identifier))
+        default: (number
+            value: (float)
+        )
+    )
+    (distributions
+        (gamma_dist
+            name: (identifier)
+            shape: (float)
+            scale: (reference (identifier))
+        )
+
+        (gamma_dist
+            name: (identifier)
+            shape: (function_call
+                function: (reference (identifier))
+                arg: (integer)
+                arg: (reference (identifier))
+            )
+            scale: (integer)
+        )
+    )
+)
+
+
+==================
+Exponential Dist 1
+==================
+
+distribution
+    exponential exponential1
+        mean = 5.0
+    end
+
+    exponential exponential2
+        mean = var1
+    end
+end
+
+---
+
+(source_file
+    (distributions
+        (exponential_dist
+            name: (identifier)
+            mean: (float)
+        )
+
+        (exponential_dist
+            name: (identifier)
+            mean: (reference (identifier))
+        )
+    )
+)
+
+
+===========
+Pert Dist 1
+===========
+
+distribution
+    pert pert1
+        min = -1, mode = 2.0, max = var1
+    end
+
+    pert pert2
+        min = 1, mode = var1, max = 10, gamma = 8.0
+    end
+end
+
+---
+
+(source_file
+    (distributions
+        (pert_dist
+            name: (identifier)
+            min: (unary_expression
+                argument: (integer)
+            )
+            mode: (float)
+            max: (reference (identifier))
+        )
+
+        (pert_dist
+            name: (identifier)
+            min: (integer)
+            mode: (reference (identifier))
+            max: (integer)
+            gamma: (float)
+        )
+    )
+)
+
